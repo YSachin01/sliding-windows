@@ -21,20 +21,19 @@ function LocalBusinessSchema() {
       "@type": "LocalBusiness",
       name: business.legalName,
       description: business.description,
-      telephone: business.phoneTel,
-      email: business.email,
-      image: business.siteUrl ? `${business.siteUrl}/images/hero.jpg` : undefined,
-      url: business.siteUrl || undefined,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: business.addressLines[0],
-        addressLocality: business.city,
-        addressRegion: business.region,
-        addressCountry: business.country,
-      },
+          telephone: business.phoneTel,
+          email: business.email || undefined,
+          image: business.siteUrl ? `${business.siteUrl}/images/hero.jpg` : undefined,
+          url: business.siteUrl || undefined,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: business.streetAddress || business.addressLines[0],
+            addressLocality: business.city,
+            addressRegion: business.region,
+            addressCountry: business.country,
+          },
       areaServed: business.city,
       hasMap: mapsSearchUrl(),
-      openingHours: business.hours,
     };
 
     let script = document.getElementById("local-business-schema");

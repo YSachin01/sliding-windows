@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="container hero__grid">
         <div>
           <p className="hero__hindi">घर, दुकान और बालकनी के लिए</p>
-          <p className="eyebrow">Local aluminium shop · Sliding windows</p>
+          <p className="eyebrow">All types windows, Domal, glass partition and glazing</p>
           <h1>Sliding windows and doors, made to your opening</h1>
           <p className="hero__lead">
             {business.name} site pe measure karta hai, workshop mein frame banata hai, aur glass fit karke
@@ -36,16 +36,16 @@ export default function Hero() {
             </a>
           </div>
           <ul className="hero__chips">
-            <li>Site measurement</li>
-            <li>Aluminium & UPVC</li>
-            <li>Shopfront & balcony</li>
-            <li>Old slider repair</li>
+            <li>All types of windows</li>
+            <li>Domal</li>
+            <li>Glass partition</li>
+            <li>Glazing</li>
           </ul>
         </div>
         <SmartImage
           className="hero__photo"
           src="/images/hero.jpg"
-          alt="Sample photo of a home with wide sliding glass doors"
+          alt="Sample photo of aluminium sliding windows on an Indian apartment balcony"
           priority
         />
       </div>

@@ -7,27 +7,31 @@
  */
 
 export const business = {
-  name: "Shree Aluminium Works",
-  legalName: "Shree Aluminium Works",
-  tagline: "Sliding windows, doors & glass fitting",
-  city: "Your City",
-  region: "Your Region",
+  name: "Hari Aluminum Work Shop",
+  legalName: "Hari Aluminum Work Shop",
+  owner: "Rahul Vishwakarma",
+  people: ["Rahul Vishwakarma", "Hariprakas Vishwakarma"],
+  blessing: "|| जय श्री श्याम ||",
+  tagline: "All types windows, Domal & glazing",
+  city: "Virar East",
+  region: "Maharashtra",
   country: "India",
   shortDescription:
-    "A neighbourhood shop for aluminium sliding windows, doors, UPVC and glass fitting. This is a sample site for a local Indian seller.",
+    "All types windows, Domal, glass partition and glazing etc done here. Shop No. 5, Aashiyan Apt., 120ft Road, Morgoan, Virar East.",
   description:
-    "Sample website for a local Indian aluminium and sliding-windows shop. Homes, shops and balconies. Measurement, fabrication and fitting.",
-  phoneDisplay: "+91 98000 00000",
-  phoneTel: "+919800000000",
-  whatsappNumber: "919800000000",
-  email: "shop@example.com",
-  addressLines: ["Shop No. 18, Sample Market", "Your Locality, Your City — 000000"],
-  mapQuery: "Sample Market, Your City",
-  hours: ["Monday to Saturday, 9:30 AM – 7:30 PM", "Sunday: shop closed"],
+    "Hari Aluminum Work Shop, Shop No. 5, Aashiyan Apt., 120ft Road, Morgoan, Virar East. All types windows, Domal, glass partition and glazing. Call or WhatsApp +91 77094 18237.",
+  phoneDisplay: "+91 77094 18237",
+  phoneTel: "+917709418237",
+  whatsappNumber: "917709418237",
+  email: "",
+  streetAddress: "Shop No. 5, Aashiyan Apt., 120ft Road, Morgoan",
+  addressLines: ["Shop No. 5, Aashiyan Apt.", "120ft Road, Morgoan", "Virar East, Maharashtra"],
+  mapQuery: "Shop No. 5, Aashiyan Apt, 120ft Road, Morgoan, Virar East, Maharashtra",
+  hours: ["Call or WhatsApp +91 77094 18237 to confirm shop timing."],
   /** Set the live site URL after deploy so social and map metadata can use it. */
   siteUrl: "",
-  /** Turn this off after real contact details replace the placeholders. */
-  demoMode: true,
+  /** Photos and reviews stay marked as samples. Contact details are the shop's own. */
+  demoMode: false,
 };
 
 export const navLinks = [
@@ -88,7 +92,26 @@ export const products = [
     summary:
       "2-track and 3-track aluminium windows for bedrooms, halls and offices. Mesh can be added.",
     image: "/images/sliding-windows.jpg",
-    alt: "Modern living space with wide aluminium-framed glass",
+    alt: "White aluminium sliding window with mosquito mesh in an Indian flat",
+    featured: true,
+  },
+  {
+    id: "domal",
+    name: "Domal Windows",
+    category: "Domal",
+    summary:
+      "Domal section windows and doors for homes, shops and wider openings, cut to the size measured on site.",
+    image: "/images/project-1.jpg",
+    alt: "Aluminium sliding window with mesh, the kind of section used for Domal work",
+    featured: true,
+  },
+  {
+    id: "glass-partition",
+    name: "Glass Partition",
+    category: "Glass",
+    summary: "Aluminium and glass partitions for offices, shops and halls.",
+    image: "/images/project-5.jpg",
+    alt: "Aluminium and glass partition in a hall",
     featured: true,
   },
   {
@@ -98,8 +121,8 @@ export const products = [
     summary:
       "Heavy sliding doors for balcony, terrace and shopfront openings, made to the measured size.",
     image: "/images/sliding-doors.jpg",
-    alt: "Bright interior opening onto a glazed sliding door",
-    featured: true,
+    alt: "Aluminium sliding doors opening onto an Indian apartment balcony",
+    featured: false,
   },
   {
     id: "upvc-windows",
@@ -108,17 +131,17 @@ export const products = [
     summary:
       "UPVC windows for rooms that need less noise and less painting than a metal frame.",
     image: "/images/upvc.jpg",
-    alt: "White modern house exterior with large windows",
-    featured: true,
+    alt: "White UPVC window fitted on an Indian house wall",
+    featured: false,
   },
   {
     id: "glass-windows",
     name: "Glass Windows",
     category: "Glass",
     summary:
-      "Clear, tinted or frosted glass for windows, partitions and shop display.",
+      "Clear, tinted or frosted glass, plus glazing for windows, partitions and shopfronts.",
     image: "/images/glass.jpg",
-    alt: "Living room with tall glass windows and soft daylight",
+    alt: "Fixed clear glass window looking out at Indian apartment blocks",
   },
   {
     id: "casement-windows",
@@ -127,7 +150,7 @@ export const products = [
     summary:
       "Openable side-hung windows where a sliding channel is not suitable. Good airflow when open.",
     image: "/images/casement.jpg",
-    alt: "Sample architectural photo for aluminium casement windows",
+    alt: "Open aluminium casement window with hinges and mosquito mesh",
   },
   {
     id: "balcony-doors",
@@ -136,7 +159,7 @@ export const products = [
     summary:
       "Balcony glass doors to close the opening against dust and rain, with a clear view outside.",
     image: "/images/balcony.jpg",
-    alt: "Luxury home exterior with glazed balcony openings",
+    alt: "Balcony glass sliding doors on an Indian apartment",
   },
 ];
 
@@ -144,16 +167,16 @@ export const services = [
   {
     id: "manufacturing",
     icon: "factory",
-    name: "Aluminium window manufacturing",
+    name: "All types of windows, including Domal",
     summary:
-      "Sections are cut, assembled, and checked against the measured opening before they leave the workshop.",
+      "Sliding, casement, UPVC and Domal sections are cut to the opening measured at the house or shop.",
     points: [
-      "Cut lists taken from site measurements",
-      "Frames assembled and squared on the bench",
+      "All window types, made to the measured size",
+      "Domal sections for heavier windows and doors",
       "Hardware fitted before delivery",
     ],
     image: "/images/sliding-windows.jpg",
-    alt: "Interior with a wide aluminium-framed glass wall",
+    alt: "White aluminium sliding window with mosquito mesh",
   },
   {
     id: "sliding-installation",
@@ -167,21 +190,21 @@ export const services = [
       "Panels run and adjusted before handover",
     ],
     image: "/images/sliding-doors.jpg",
-    alt: "Glazed sliding opening in a bright room",
+    alt: "Aluminium sliding doors on an Indian apartment balcony",
   },
   {
     id: "glass-installation",
     icon: "grid",
-    name: "Glass installation",
+    name: "Glass partition and glazing",
     summary:
-      "Glass is ordered to size and set with packing, beads, and seal so it sits square in the frame.",
+      "Glass partitions and glazing for homes, offices and shops. Glass is cut to size and set in the frame.",
     points: [
-      "Glass specified with the frame, not after it",
-      "Edges protected while the unit is carried",
+      "Partitions for offices, shops and halls",
+      "Glazing for windows, doors and shopfronts",
       "Beads and seals finished on site",
     ],
     image: "/images/glass.jpg",
-    alt: "Tall glass panes in a living room",
+    alt: "Fixed clear glass window facing Indian apartment blocks",
   },
   {
     id: "repair",
@@ -195,7 +218,7 @@ export const services = [
       "Brushes refitted where the seal has worn",
     ],
     image: "/images/upvc.jpg",
-    alt: "Neat exterior windows on a modern house",
+    alt: "White UPVC window on an Indian house wall",
   },
   {
     id: "custom",
@@ -209,63 +232,63 @@ export const services = [
       "Shopfronts, corners, and tall openings",
     ],
     image: "/images/balcony.jpg",
-    alt: "Architectural home with custom glazed openings",
+    alt: "Balcony glass doors on an Indian apartment",
   },
 ];
 
 export const projects = [
   {
     id: "p1",
-    title: "Wide glazed front",
+    title: "3-track sliding window",
     caption:
-      "Sample photograph of a house front with large glass panels. Replace it with your own installation.",
+      "Sample photo of a 3-track aluminium sliding window in an Indian flat. Replace it with your own fitting.",
     image: "/images/project-1.jpg",
-    alt: "Sample photo of a modern house with a wide glazed front",
+    alt: "Sample photo of a 3-track aluminium sliding window with mesh",
     sample: true,
   },
   {
     id: "p2",
-    title: "Evening glass doors",
+    title: "Shopfront sliding door",
     caption:
-      "Sample photograph of a villa with full-height glass. Replace it with your own installation.",
+      "Sample photo of an aluminium and glass sliding door on an Indian shop. Replace it with your own fitting.",
     image: "/images/project-2.jpg",
-    alt: "Sample photo of a modern villa with full-height glass doors",
+    alt: "Sample photo of a brown aluminium sliding door on an Indian shopfront",
     sample: true,
   },
   {
     id: "p3",
-    title: "Street-facing windows",
+    title: "UPVC windows on a flat",
     caption:
-      "Sample photograph of a home exterior. Replace it with your own installation.",
+      "Sample photo of white UPVC windows on an Indian apartment. Replace it with your own fitting.",
     image: "/images/project-3.jpg",
-    alt: "Sample photo of a residential exterior with windows",
+    alt: "Sample photo of white UPVC windows on an Indian apartment wall",
     sample: true,
   },
   {
     id: "p4",
-    title: "Living room opening",
+    title: "Casement window with grill",
     caption:
-      "Sample photograph of an interior opening. Replace it with your own installation.",
+      "Sample photo of an open aluminium casement window with a safety grill. Replace it with your own fitting.",
     image: "/images/project-4.jpg",
-    alt: "Sample photo of a living room with a large glazed opening",
+    alt: "Sample photo of an open aluminium casement window with a metal grill",
     sample: true,
   },
   {
     id: "p5",
-    title: "Interior glass wall",
+    title: "Hall glass partition",
     caption:
-      "Sample photograph of an interior glass wall. Replace it with your own installation.",
+      "Sample photo of a glass partition in an Indian hall. Replace it with your own fitting.",
     image: "/images/project-5.jpg",
-    alt: "Sample photo of a contemporary interior glass wall",
+    alt: "Sample photo of an aluminium and glass partition in an Indian hall",
     sample: true,
   },
   {
     id: "p6",
-    title: "Tall glazed room",
+    title: "Balcony glass doors",
     caption:
-      "Sample photograph of a tall living space. Replace it with your own installation.",
+      "Sample photo of balcony glass doors on an Indian apartment. Replace it with your own fitting.",
     image: "/images/project-6.jpg",
-    alt: "Sample photo of a tall room with glazing",
+    alt: "Sample photo of white balcony glass doors on an Indian apartment",
     sample: true,
   },
 ];
@@ -295,29 +318,29 @@ export const testimonials = [
 ];
 
 export const aboutContent = {
-  lede: "Ek local shop jo ghar, dukaan aur balcony ke liye aluminium window, sliding door aur glass lagati hai.",
+  lede: "Virar East ki shop jo ghar aur dukaan ke liye har type ki window, Domal, glass partition aur glazing karti hai.",
   paragraphs: [
-    "Shree Aluminium Works is a sample name for a neighbourhood fabrication shop. Replace it with the real shop name, owner and area.",
-    "The usual job is simple: come and measure, make the frame in the workshop, fit the glass at the site, and leave the panel sliding smoothly.",
+    "Hari Aluminum Work Shop, Shop No. 5, Aashiyan Apt., 120ft Road, Morgoan, Virar East par hai. Rahul Vishwakarma aur Hariprakas Vishwakarma se +91 77094 18237 par baat kijiye.",
+    "Kaam mein sliding windows, casement windows, UPVC, Domal sections, balcony doors, glass partition aur glazing shamil hai. Pehle opening measure hoti hai, phir frame workshop mein banta hai, aur glass site par fit hota hai.",
   ],
   experience:
-    "This is a sample outline of the kind of work a workshop like this usually handles — not a claim about years in business or certifications. Replace it with the shop’s real background.",
+    "The shop takes up windows of all types, Domal work, glass partitions and glazing around Virar East. No years-in-business or certificate claim is added here.",
   quality:
-    "Quality, on a job like this, is visible in ordinary things: a track that is level, glass that is the size that was ordered, and a lock that meets the keep. Satisfaction is the customer being able to slide, close, and lock the panel without being shown twice.",
+    "A job is right when the track is level, the glass is the size that was ordered, and the panel slides, closes and locks.",
   teamNote:
-    "These are sample roles for a fitting team, not named staff and not a claim about a particular crew. Replace them with your own people when you are ready.",
+    "Rahul Vishwakarma and Hariprakas Vishwakarma handle measurement, fabrication and fitting. Call +91 77094 18237.",
   pillars: [
     {
-      title: "Experience and expertise",
-      text: "Sliding windows, sliding doors, casement windows, UPVC, and balcony glass. The useful experience is knowing which of those belongs in a given opening.",
+      title: "All types of windows",
+      text: "Sliding windows, casement windows, UPVC and balcony doors. The section is chosen for the opening, not from a stock size alone.",
     },
     {
-      title: "Quality and customer satisfaction",
-      text: "The frame, the glass, and the hardware are agreed before cutting. At the end, the panels are operated with the customer in the room.",
+      title: "Domal",
+      text: "Domal sections for heavier windows and doors, including wider shop and house openings.",
     },
     {
-      title: "Installation services",
-      text: "Fixing, packing, sealing, and adjustment happen on site. An opening that is out of square is packed — it is not ignored.",
+      title: "Glass partition and glazing",
+      text: "Glass partitions for offices, shops and halls, and glazing for windows, doors and shopfronts.",
     },
   ],
   process: [
@@ -330,7 +353,7 @@ export const aboutContent = {
     { icon: "ruler", title: "Measurement", text: "Reads the opening and notes what the wall will actually hold." },
     { icon: "factory", title: "Fabrication", text: "Cuts and assembles the aluminium or UPVC frame in the workshop." },
     { icon: "window", title: "Installation", text: "Sets the frame, glass, and hardware, then adjusts the travel of each panel." },
-    { icon: "shield", title: "Aftercare", text: "Returns for rollers, locks, and brushes when an older slider needs attention." },
+    { icon: "shield", title: "Aftercare", text: "Call +91 77094 18237 when an older slider needs rollers, locks or brushes." },
   ],
 };
 
@@ -344,36 +367,36 @@ export function pageMeta(page) {
   const { name, city } = business;
   const pages = {
     home: {
-      title: `${name} | Aluminium Sliding Windows in ${city}`,
-      description: `Demonstration website for a local aluminium workshop in ${city}. Sample layouts for sliding windows, sliding doors, UPVC windows, glass windows, casement windows, and balcony glass doors.`,
+      title: `${name} | Windows, Domal & Glazing in ${city}`,
+      description: `${name} in Morgoan, ${city}. All types windows, Domal, glass partition and glazing. Call +91 77094 18237.`,
     },
     about: {
       title: `About | ${name}`,
-      description: `Sample introduction to ${name}, a demonstration aluminium and sliding windows workshop serving ${city}. Replace this story with the shop’s own background.`,
+      description: `${name} is a window and glazing shop in Morgoan, ${city}. Rahul Vishwakarma and Hariprakas Vishwakarma handle windows, Domal, glass partitions and glazing.`,
     },
     products: {
       title: `Products | ${name}`,
-      description: `Aluminium sliding windows, sliding doors, UPVC windows, glass windows, casement windows, and balcony glass doors. Enquire on WhatsApp for a quotation.`,
+      description: `Windows, Domal, sliding doors, UPVC, glass partitions, glazing, casement windows and balcony glass doors from ${name} in ${city}.`,
     },
     services: {
       title: `Services | ${name}`,
-      description: `Aluminium window manufacturing, sliding window installation, glass installation, repair and maintenance, and custom window designs in ${city}.`,
+      description: `Window fabrication, Domal, sliding installation, glass partition, glazing, repair and custom work from ${name} in ${city}.`,
     },
     projects: {
       title: `Projects | ${name}`,
-      description: `Sample project gallery for an aluminium and glass workshop. Replace the photographs with completed installations from the shop.`,
+      description: `Sample fitting photos on the ${name} site. Replace them with the shop’s own window, Domal and glazing jobs.`,
     },
     contact: {
       title: `Contact | ${name}`,
-      description: `Call, WhatsApp, or visit the sample shop address for ${name} in ${city}. Send a message and it opens in WhatsApp.`,
+      description: `Call or WhatsApp +91 77094 18237 at ${name}, Shop No. 5, Aashiyan Apt., 120ft Road, Morgoan, ${city}. Rahul Vishwakarma and Hariprakas Vishwakarma.`,
     },
     quote: {
       title: `Get a Free Quote | ${name}`,
-      description: `Request a quotation for aluminium windows or doors in ${city}. The form sends your dimensions and requirements through WhatsApp.`,
+      description: `Ask ${name} in ${city} for a quotation on windows, Domal, glass partition or glazing. The form opens WhatsApp.`,
     },
     notFound: {
       title: `Page not found | ${name}`,
-      description: `This page is not part of the ${name} demonstration website.`,
+      description: `This page is not on the ${name} website.`,
     },
   };
   return pages[page];

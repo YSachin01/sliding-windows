@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, Phone, X } from "lucide-react";
 import { business, navLinks } from "../config/business";
 import { generalEnquiry, whatsappUrl } from "../utils/whatsapp";
-import LogoMark from "./LogoMark";
+import BrandLockup from "./BrandLockup";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Navbar() {
@@ -49,7 +49,7 @@ export default function Navbar() {
       <div className="nav__surface">
       <div className="topbar">
         <div className="container topbar__inner">
-          <p className="topbar__note">एल्युमिनियम स्लाइडिंग विंडो · घर और दुकान</p>
+          <p className="topbar__note">{business.blessing}</p>
           <div className="topbar__links">
             <a href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
             <a href={whatsappUrl(generalEnquiry())} target="_blank" rel="noopener noreferrer">
@@ -60,11 +60,7 @@ export default function Navbar() {
       </div>
       <div className="container nav__bar">
         <Link className="nav__brand" to="/" aria-label={`${business.name} home`}>
-          <LogoMark />
-          <span>
-            <span className="nav__word">{business.name}</span>
-            <span className="nav__tag">{business.tagline}</span>
-          </span>
+          <BrandLockup />
         </Link>
 
         <nav className="nav__links" aria-label="Primary">

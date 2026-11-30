@@ -1,6 +1,5 @@
 import { PageHero } from "../components/Hero";
 import Icon from "../components/Icon";
-import SampleNote from "../components/SampleNote";
 import SectionHeading from "../components/SectionHeading";
 import Seo from "../components/Seo";
 import SmartImage from "../components/SmartImage";
@@ -12,12 +11,7 @@ export default function About() {
   return (
     <>
       <Seo title={meta.title} description={meta.description} />
-      <PageHero eyebrow="About the workshop" title="Made for the opening in front of you" lede={aboutContent.lede}>
-        <SampleNote>
-          Sample company story for this demonstration. Replace it with the workshop’s own history. No years,
-          awards, or certifications are claimed here.
-        </SampleNote>
-      </PageHero>
+      <PageHero eyebrow="About the workshop" title="Windows, Domal aur glazing, Virar East" lede={aboutContent.lede} />
 
       <section className="section">
         <div className="container about-intro">
@@ -33,7 +27,7 @@ export default function About() {
             <SmartImage
               className="media--portrait"
               src="/images/about.jpg"
-              alt="Sample photo of a bright interior with large windows"
+              alt="Sample photo of an aluminium sliding window frame on a workshop bench"
             />
           </div>
         </div>
@@ -41,7 +35,7 @@ export default function About() {
 
       <section className="section section--tight">
         <div className="container">
-          <SectionHeading index="02" eyebrow="Experience and expertise" title="The range, without invented credentials" lede={aboutContent.experience} />
+          <SectionHeading index="02" eyebrow="The work" title="Windows, Domal, partition and glazing" lede={aboutContent.experience} />
           <div className="card-grid">
             {aboutContent.pillars.map((pillar) => (
               <article className="role-card" key={pillar.title}>
@@ -55,7 +49,7 @@ export default function About() {
 
       <section className="section section--tight">
         <div className="container">
-          <SectionHeading index="03" eyebrow="Quality and customer satisfaction" title="Checked in the room, not on a certificate" lede={aboutContent.quality} />
+          <SectionHeading index="03" eyebrow="How a job runs" title="Measure, banao, lagaao" lede={aboutContent.quality} />
           <ol className="process">
             {aboutContent.process.map((step, index) => (
               <li key={step.title}>
@@ -70,7 +64,7 @@ export default function About() {
 
       <section className="section">
         <div className="container">
-          <SectionHeading index="04" eyebrow="Professional team" title="Who handles the work" lede={aboutContent.teamNote} />
+          <SectionHeading index="04" eyebrow={business.people.join(" · ")} title="Who to call" lede={aboutContent.teamNote} />
           <div className="reason-grid">
             {aboutContent.roles.map((role) => (
               <article className="role-card" key={role.title}>

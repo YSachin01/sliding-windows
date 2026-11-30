@@ -28,7 +28,7 @@ export default function Contact() {
               <li>
                 <Phone size={18} aria-hidden="true" />
                 <div>
-                  <span>Phone</span>
+                  <span>{business.people.join(" · ")}</span>
                   <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>
                 </div>
               </li>
@@ -41,13 +41,15 @@ export default function Contact() {
                   </a>
                 </div>
               </li>
-              <li>
-                <Mail size={18} aria-hidden="true" />
-                <div>
-                  <span>Email</span>
-                  <a href={`mailto:${business.email}`}>{business.email}</a>
-                </div>
-              </li>
+              {business.email ? (
+                <li>
+                  <Mail size={18} aria-hidden="true" />
+                  <div>
+                    <span>Email</span>
+                    <a href={`mailto:${business.email}`}>{business.email}</a>
+                  </div>
+                </li>
+              ) : null}
               <li>
                 <MapPin size={18} aria-hidden="true" />
                 <div>

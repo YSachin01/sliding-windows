@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { business, mapsSearchUrl, navLinks } from "../config/business";
 import { generalEnquiry, whatsappUrl } from "../utils/whatsapp";
-import LogoMark from "./LogoMark";
+import BrandLockup from "./BrandLockup";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function Footer() {
@@ -13,11 +13,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div>
           <Link className="nav__brand" to="/" aria-label={`${business.name} home`}>
-            <LogoMark />
-            <span>
-              <span className="nav__word">{business.name}</span>
-              <span className="nav__tag">{business.tagline}</span>
-            </span>
+            <BrandLockup />
           </Link>
           <p className="footer__intro">{business.shortDescription}</p>
         </div>
@@ -67,10 +63,12 @@ export default function Footer() {
                 WhatsApp {business.phoneDisplay}
               </a>
             </li>
-            <li>
-              <Mail size={16} aria-hidden="true" />
-              <a href={`mailto:${business.email}`}>{business.email}</a>
-            </li>
+            {business.email ? (
+              <li>
+                <Mail size={16} aria-hidden="true" />
+                <a href={`mailto:${business.email}`}>{business.email}</a>
+              </li>
+            ) : null}
           </ul>
         </div>
       </div>
