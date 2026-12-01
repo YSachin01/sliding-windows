@@ -1,5 +1,6 @@
 import { PageHero } from "../components/Hero";
 import ProductCard from "../components/ProductCard";
+import Reveal from "../components/Reveal";
 import Seo from "../components/Seo";
 import { pageMeta, products } from "../config/business";
 
@@ -17,8 +18,10 @@ export default function Products() {
       <section className="section">
         <div className="container">
           <div className="card-grid">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {products.map((product, index) => (
+              <Reveal key={product.id} delay={index * 70}>
+                <ProductCard product={product} />
+              </Reveal>
             ))}
           </div>
         </div>

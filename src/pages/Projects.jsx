@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import Lightbox from "../components/Lightbox";
 import { PageHero } from "../components/Hero";
 import ProjectTile from "../components/ProjectTile";
+import Reveal from "../components/Reveal";
 import Seo from "../components/Seo";
 import { pageMeta, projects } from "../config/business";
 
@@ -38,8 +39,10 @@ export default function Projects() {
       <section className="section">
         <div className="container">
           <div className="gallery">
-            {projects.map((project) => (
-              <ProjectTile key={project.id} project={project} onSelect={() => setActiveId(project.id)} />
+            {projects.map((project, index) => (
+              <Reveal key={project.id} delay={index * 60}>
+                <ProjectTile project={project} onSelect={() => setActiveId(project.id)} />
+              </Reveal>
             ))}
           </div>
         </div>

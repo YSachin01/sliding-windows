@@ -1,5 +1,6 @@
 import { PageHero } from "../components/Hero";
 import Icon from "../components/Icon";
+import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
 import Seo from "../components/Seo";
 import SmartImage from "../components/SmartImage";
@@ -15,21 +16,21 @@ export default function About() {
 
       <section className="section">
         <div className="container about-intro">
-          <div>
+          <Reveal>
             <SectionHeading index="01" eyebrow={business.name} title="A shop that fabricates, then fits" />
             {aboutContent.paragraphs.map((paragraph) => (
               <p key={paragraph} className="body-copy">
                 {paragraph}
               </p>
             ))}
-          </div>
-          <div className="portrait">
+          </Reveal>
+          <Reveal className="portrait" delay={120}>
             <SmartImage
               className="media--portrait"
               src="/images/about.jpg"
               alt="Sample photo of an aluminium sliding window frame on a workshop bench"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -37,11 +38,11 @@ export default function About() {
         <div className="container">
           <SectionHeading index="02" eyebrow="The work" title="Windows, Domal, partition and glazing" lede={aboutContent.experience} />
           <div className="card-grid">
-            {aboutContent.pillars.map((pillar) => (
-              <article className="role-card" key={pillar.title}>
+            {aboutContent.pillars.map((pillar, index) => (
+              <Reveal as="article" className="role-card" key={pillar.title} delay={index * 80}>
                 <h3>{pillar.title}</h3>
                 <p>{pillar.text}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -66,12 +67,12 @@ export default function About() {
         <div className="container">
           <SectionHeading index="04" eyebrow={business.people.join(" · ")} title="Who to call" lede={aboutContent.teamNote} />
           <div className="reason-grid">
-            {aboutContent.roles.map((role) => (
-              <article className="role-card" key={role.title}>
+            {aboutContent.roles.map((role, index) => (
+              <Reveal as="article" className="role-card" key={role.title} delay={index * 70}>
                 <Icon name={role.icon} />
                 <h3>{role.title}</h3>
                 <p>{role.text}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>

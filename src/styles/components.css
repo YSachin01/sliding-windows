@@ -77,6 +77,13 @@
   align-items: flex-end;
   gap: 4px;
   flex: none;
+  transform-origin: 18% 90%;
+  transition: transform 0.35s ease;
+}
+
+.nav__brand:hover .brand__hari,
+.footer .nav__brand:hover .brand__hari {
+  transform: rotate(-3deg);
 }
 
 .brand__feather {
@@ -154,14 +161,22 @@
   color: #c2410c;
 }
 
-.nav__link[aria-current="page"]::after {
+.nav__link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: -8px;
-  height: 1px;
+  height: 2px;
   background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.nav__link:hover::after,
+.nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .nav__tools {
@@ -226,10 +241,13 @@
 }
 
 .hero {
-  padding: calc(var(--header) + 28px) 0 36px;
+  padding: calc(var(--header) + 28px) 0 0;
   background:
-    radial-gradient(circle at 100% 0%, rgba(227, 106, 18, 0.16), transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(227, 106, 18, 0.22), transparent 36%),
+    radial-gradient(circle at 0% 80%, rgba(18, 50, 74, 0.08), transparent 32%),
     var(--bg);
+  background-size: 140% 140%, 120% 120%, auto;
+  animation: drift 14s ease-in-out infinite alternate;
 }
 
 .hero__grid {
@@ -295,10 +313,112 @@
   font-weight: 600;
 }
 
+.hero__copy > * {
+  animation: rise 0.7s ease both;
+}
+
+.hero__copy > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.hero__copy > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.hero__copy > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.hero__copy > *:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+.hero__copy > *:nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+.hero__photo {
+  animation: rise 0.85s ease 0.18s both;
+}
+
 .hero__photo.media {
   aspect-ratio: 4 / 3;
   border-radius: 18px;
   box-shadow: var(--shadow);
+}
+
+.hero__photo.media.ready img {
+  animation: ken 16s ease-in-out 0.9s infinite alternate;
+}
+
+.marquee {
+  margin-top: 36px;
+  overflow: hidden;
+  background: #12324a;
+  color: #fff8f1;
+  border-top: 3px solid #e36a12;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee__track p {
+  display: flex;
+  margin: 0;
+}
+
+.marquee__track span {
+  padding: 12px 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.marquee__track span:nth-child(odd) {
+  color: #f6b35a;
+}
+
+.btn--gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35), transparent 70%);
+  transform: translateX(-120%);
+  animation: shine 3.4s ease-in-out infinite;
+}
+
+.hero__chips li {
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.hero__chips li:hover {
+  transform: translateY(-3px);
+  border-color: #e36a12;
+  background: #fff7f0;
+}
+
+.page-hero__content > * {
+  animation: rise 0.65s ease both;
+}
+
+.page-hero__content > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.page-hero__content > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.page-enter {
+  animation: rise 0.45s ease;
 }
 
 .product-card {
@@ -309,13 +429,14 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-  transition: transform var(--ease), border-color var(--ease);
+  box-shadow: var(--shadow);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-8px);
   border-color: var(--line-strong);
+  box-shadow: 0 22px 40px rgba(18, 50, 74, 0.14);
 }
 
 .product-card:hover img {
@@ -586,11 +707,22 @@
   border: 0;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.whatsapp-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: pulse 2.2s ease-out infinite;
+  pointer-events: none;
 }
 
 .whatsapp-float:hover {
   background: #1ebe5d;
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.05);
 }
 
 .icon-button {
@@ -705,5 +837,86 @@
 
   .hero__actions .btn {
     width: 100%;
+  }
+}
+
+.lightbox {
+  animation: fade-in 0.25s ease;
+}
+
+.lightbox__dialog {
+  animation: rise 0.35s ease;
+}
+
+.highlights article,
+.reason-card,
+.service-row,
+.role-card,
+.testimonial {
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.js .reason-card.reveal.is-visible:hover,
+.js .role-card.reveal.is-visible:hover,
+.js .testimonial.reveal.is-visible:hover,
+.js .service-row.reveal.is-visible:hover,
+.js .highlights article.reveal.is-visible:hover {
+  transform: translateY(-4px);
+  background: #fffaf4;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  to {
+    background-position: 30% 20%, 80% 0%, 0 0;
+  }
+}
+
+@keyframes ken {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  80%,
+  100% {
+    transform: translateX(120%);
   }
 }

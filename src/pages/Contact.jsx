@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "../components/ContactForm";
 import { PageHero } from "../components/Hero";
+import Reveal from "../components/Reveal";
 import SampleNote from "../components/SampleNote";
 import Seo from "../components/Seo";
 import WhatsAppIcon from "../components/WhatsAppIcon";
@@ -23,7 +24,7 @@ export default function Contact() {
 
       <section className="section">
         <div className="container contact-layout">
-          <div>
+          <Reveal>
             <ul className="contact-list">
               <li>
                 <Phone size={18} aria-hidden="true" />
@@ -75,11 +76,11 @@ export default function Contact() {
               <MapPin size={16} />
               Open in Google Maps
             </a>
-          </div>
-          <div className="panel">
+          </Reveal>
+          <Reveal className="panel" delay={100}>
             <h2>Send a message</h2>
             <ContactForm />
-          </div>
+          </Reveal>
         </div>
 
         <div className="container map-block">

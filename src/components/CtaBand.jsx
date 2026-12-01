@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { cta } from "../config/business";
 import { generalEnquiry, whatsappUrl } from "../utils/whatsapp";
+import Reveal from "./Reveal";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function CtaBand() {
   return (
     <section className="cta-band" aria-labelledby="cta-title">
-      <div className="container cta-band__inner">
+      <Reveal className="container cta-band__inner">
         <p className="eyebrow">{cta.eyebrow}</p>
         <h2 id="cta-title">{cta.title}</h2>
         <p className="lede">{cta.text}</p>
@@ -19,7 +20,7 @@ export default function CtaBand() {
             WhatsApp the shop
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

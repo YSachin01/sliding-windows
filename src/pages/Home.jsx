@@ -21,12 +21,12 @@ export default function Home() {
 
       <section className="highlights" aria-label="How a job runs">
         <div className="container highlights__grid">
-          {highlights.map((item) => (
-            <article key={item.title}>
+          {highlights.map((item, index) => (
+            <Reveal as="article" key={item.title} delay={index * 90}>
               <Icon name={item.icon} />
               <h2>{item.title}</h2>
               <p>{item.text}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -47,8 +47,10 @@ export default function Home() {
             </div>
           </Reveal>
           <div className="card-grid">
-            {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {featured.map((product, index) => (
+              <Reveal key={product.id} delay={index * 100}>
+                <ProductCard product={product} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -66,14 +68,14 @@ export default function Home() {
           </Reveal>
           <div className="reason-grid">
             {reasons.map((reason, index) => (
-              <article className="reason-card" key={reason.title}>
+              <Reveal as="article" className="reason-card" key={reason.title} delay={index * 80}>
                 <div className="reason-card__top">
                   <span>0{index + 1}</span>
                   <Icon name={reason.icon} />
                 </div>
                 <h3>{reason.title}</h3>
                 <p>{reason.text}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -95,8 +97,10 @@ export default function Home() {
             </div>
           </Reveal>
           <div className="home-projects">
-            {projects.slice(0, 4).map((project) => (
-              <ProjectTile key={project.id} project={project} />
+            {projects.slice(0, 4).map((project, index) => (
+              <Reveal key={project.id} delay={index * 80}>
+                <ProjectTile project={project} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -113,15 +117,15 @@ export default function Home() {
             />
           </Reveal>
           <div className="card-grid">
-            {testimonials.map((item) => (
-              <blockquote className="testimonial" key={item.id}>
+            {testimonials.map((item, index) => (
+              <Reveal as="blockquote" className="testimonial" key={item.id} delay={index * 90}>
                 {item.sample ? <span className="pill">Sample</span> : null}
                 <p>“{item.quote}”</p>
                 <footer>
                   <strong>{item.name}</strong>
                   <span>{item.detail}</span>
                 </footer>
-              </blockquote>
+              </Reveal>
             ))}
           </div>
         </div>

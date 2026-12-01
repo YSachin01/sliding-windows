@@ -60,7 +60,9 @@ export default function Layout() {
       <Navbar />
       <main id="main">
         <ErrorBoundary resetKey={pathname}>
-          <Outlet />
+          <div key={pathname} className="page-enter">
+            <Outlet />
+          </div>
         </ErrorBoundary>
       </main>
       <Footer />

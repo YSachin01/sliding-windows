@@ -9,7 +9,7 @@ export default function Hero() {
   return (
     <section className="hero" aria-label="Introduction">
       <div className="container hero__grid">
-        <div>
+        <div className="hero__copy">
           <p className="hero__hindi">घर, दुकान और बालकनी के लिए</p>
           <p className="eyebrow">All types windows, Domal, glass partition and glazing</p>
           <h1>Sliding windows and doors, made to your opening</h1>
@@ -48,6 +48,22 @@ export default function Hero() {
           alt="Sample photo of aluminium sliding windows on an Indian apartment balcony"
           priority
         />
+      </div>
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee__track">
+          {[0, 1].map((copy) => (
+            <p key={copy}>
+              <span>{business.blessing}</span>
+              <span>All types windows</span>
+              <span>Domal</span>
+              <span>Glass partition</span>
+              <span>Glazing</span>
+              <span>Sliding doors</span>
+              <span>UPVC</span>
+              <span>Virar East</span>
+            </p>
+          ))}
+        </div>
       </div>
     </section>
   );

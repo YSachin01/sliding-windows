@@ -1,6 +1,7 @@
 import CtaBand from "../components/CtaBand";
 import { PageHero } from "../components/Hero";
 import Icon from "../components/Icon";
+import Reveal from "../components/Reveal";
 import Seo from "../components/Seo";
 import SmartImage from "../components/SmartImage";
 import { pageMeta, services } from "../config/business";
@@ -19,7 +20,7 @@ export default function Services() {
       <section className="section">
         <div className="container service-list">
           {services.map((service, index) => (
-            <article className="service-row" key={service.id}>
+            <Reveal as="article" className="service-row" key={service.id} delay={index * 60}>
               <div className="service-row__copy">
                 <p className="section-heading__index">0{index + 1}</p>
                 <h2>
@@ -34,7 +35,7 @@ export default function Services() {
                 </ul>
               </div>
               <SmartImage className="service-row__media" src={service.image} alt={service.alt} />
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>
